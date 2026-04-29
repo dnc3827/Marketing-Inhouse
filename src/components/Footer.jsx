@@ -1,5 +1,25 @@
+import { useState } from 'react'
+import { LoginModal, Toast } from '../components'
+import { useAuth } from '../context/AuthContext'
+import supabase from '../lib/supabase'
+
 function Footer() {
   const currentYear = new Date().getFullYear()
+  const { isAdmin } = useAuth()
+  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false)
+  const [toastConfig, setToastConfig] = useState({ visible: false, message: '' })
+
+  const showToast = (message) => {
+    setToastConfig({ visible: true, message })
+    setTimeout(() => {
+      setToastConfig({ visible: false, message: '' })
+    }, 3000)
+  }
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut()
+    showToast('Đã đăng xuất thành công')
+  }
 
   return (
     <footer className="w-full py-12 px-6 border-t border-white/5 bg-bg-secondary mt-24">
@@ -37,9 +57,40 @@ function Footer() {
         </div>
       </div>
       
-      <div className="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/5 text-center text-sm text-text-muted">
-        &copy; {currentYear} Marketing In-House. All rights reserved.
+      <div className="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/5 text-center text-sm text-text-muted flex flex-col items-center justify-center gap-2">
+        <div>
+          <span 
+            onDoubleClick={() => !isAdmin && setIsLoginModalOpen(true)}
+            className="cursor-text select-none"
+          >
+            &copy; {currentYear}
+          </span> Marketing In-House. All rights reserved.
+        </div>
+        
+        {isAdmin && (
+          <button
+            onClick={handleLogout}
+            className="text-xs text-text-muted hover:text-red-400 transition-colors flex items-center gap-1 mt-2"
+          >
+            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            Đăng xuất Admin
+          </button>
+        )}
       </div>
+
+      <LoginModal 
+        isOpen={isLoginModalOpen} 
+        onClose={() => setIsLoginModalOpen(false)} 
+        onSuccess={() => showToast('Đăng nhập thành công với quyền Admin')}
+      />
+
+      <Toast 
+        message={toastConfig.message} 
+        isVisible={toastConfig.visible} 
+        onClose={() => setToastConfig({ ...toastConfig, visible: false })} 
+      />
     </footer>
   )
 }

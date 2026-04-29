@@ -32,11 +32,17 @@ CREATE POLICY "services_admin_write"
   FOR ALL
   USING (
     auth.role() = 'authenticated'
-    AND (auth.jwt() ->> 'role') = 'admin'
+    AND (
+      (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+      OR (auth.jwt() -> 'user_metadata' ->> 'role') = 'admin'
+    )
   )
   WITH CHECK (
     auth.role() = 'authenticated'
-    AND (auth.jwt() ->> 'role') = 'admin'
+    AND (
+      (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+      OR (auth.jwt() -> 'user_metadata' ->> 'role') = 'admin'
+    )
   );
 
 -- ── Auto-update updated_at ────────────────────────────────────────────────

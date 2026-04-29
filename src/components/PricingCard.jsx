@@ -6,6 +6,7 @@
 
 import { motion } from 'framer-motion'
 import GlowButton from './GlowButton'
+import { useAuth } from '../context/AuthContext'
 
 /** Format giá tiền VND: 8500000 → "8.500.000 ₫" */
 function formatVND(amount) {
@@ -32,8 +33,9 @@ function CheckIcon() {
   )
 }
 
-function PricingCard({ service, onSelect }) {
+function PricingCard({ service, onSelect, onEdit }) {
   const { name, price, description, features, is_featured } = service
+  const { isAdmin } = useAuth()
 
   return (
     <motion.article
@@ -61,6 +63,22 @@ function PricingCard({ service, onSelect }) {
             ⭐ Phổ biến nhất
           </span>
         </div>
+      )}
+
+      {/* Nút Sửa (Chỉ Admin mới thấy) */}
+      {isAdmin && (
+        <button
+          onClick={(e) => {
+            e.stopPropagation()
+            onEdit && onEdit(service)
+          }}
+          className="absolute top-4 right-4 p-2 rounded-lg bg-bg-primary border border-kinetic-green/30 text-kinetic-green hover:bg-kinetic-green hover:text-bg-primary transition-all shadow-glow-subtle flex items-center gap-1.5 text-xs font-semibold"
+        >
+          <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+          Sửa
+        </button>
       )}
 
       {/* Header */}

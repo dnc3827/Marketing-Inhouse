@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import SectionWrapper from './SectionWrapper'
 import PricingCard from './PricingCard'
-import CheckoutModal from './CheckoutModal'
+import { CheckoutModal, EditServiceModal, Toast } from '../components'
 import supabase from '../lib/supabase'
 
 function PricingSection() {
@@ -9,6 +9,17 @@ function PricingSection() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const [selectedService, setSelectedService] = useState(null)
+  
+  // Admin Editing State
+  const [editingService, setEditingService] = useState(null)
+  const [toastConfig, setToastConfig] = useState({ visible: false, message: '' })
+
+  const showToast = (message) => {
+    setToastConfig({ visible: true, message })
+    setTimeout(() => {
+      setToastConfig({ visible: false, message: '' })
+    }, 3000)
+  }
 
   useEffect(() => {
     const fetchServices = async () => {
@@ -33,6 +44,35 @@ function PricingSection() {
 
   const handleSelectService = (service) => {
     setSelectedService(service)
+  }
+
+  const handleUpdateService = async (id, updatedData) => {
+    // 1. Lưu state cũ để Rollback nếu lỗi
+    const previousServices = [...services]
+
+    // 2. Optimistic Update: Cập nhật giao diện ngay lập tức
+    setServices((prev) =>
+      prev.map((s) => (s.id === id ? { ...s, ...updatedData } : s))
+    )
+    setEditingService(null) // Đóng modal ngay
+
+    // 3. Gọi API cập nhật Database
+    try {
+      const { error } = await supabase
+        .from('services')
+        .update(updatedData)
+        .eq('id', id)
+
+      if (error) throw error
+
+      // Thành công
+      showToast('Cập nhật dịch vụ thành công!')
+    } catch (err) {
+      console.error('Lỗi khi cập nhật dịch vụ:', err)
+      // Rollback lại dữ liệu cũ
+      setServices(previousServices)
+      alert('Không thể cập nhật dịch vụ. Vui lòng thử lại.')
+    }
   }
 
   return (
@@ -60,6 +100,7 @@ function PricingSection() {
                 key={service.id}
                 service={service}
                 onSelect={handleSelectService}
+                onEdit={setEditingService}
               />
             ))}
           </div>
@@ -73,6 +114,21 @@ function PricingSection() {
           onClose={() => setSelectedService(null)}
         />
       )}
+
+      {/* Admin Edit Modal */}
+      <EditServiceModal
+        service={editingService}
+        isOpen={!!editingService}
+        onClose={() => setEditingService(null)}
+        onSave={handleUpdateService}
+      />
+
+      {/* Toast Notification */}
+      <Toast 
+        message={toastConfig.message} 
+        isVisible={toastConfig.visible} 
+        onClose={() => setToastConfig({ ...toastConfig, visible: false })} 
+      />
     </>
   )
 }
