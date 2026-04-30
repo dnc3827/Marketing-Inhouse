@@ -31,10 +31,9 @@ function PaymentSuccessPage() {
 
     const fetchOrder = async () => {
       try {
+        // Sử dụng RPC function để vượt qua RLS và chỉ lấy thông tin cần thiết
         const { data, error: fetchErr } = await supabase
-          .from('orders')
-          .select('*, services(name)')
-          .eq('order_code', orderCode)
+          .rpc('get_order_info', { p_order_code: orderCode })
           .single()
 
         if (fetchErr || !data) throw new Error('Không tìm thấy đơn hàng')
@@ -97,7 +96,7 @@ function PaymentSuccessPage() {
   }
 
   const getZaloLink = () => {
-    const serviceName = order.services?.name || ''
+    const serviceName = order.service_name || order.services?.name || ''
     if (serviceName.includes('Cafe')) {
       return 'https://zalo.me/sme-consulting-duy' // Placeholder
     }
@@ -117,14 +116,14 @@ function PaymentSuccessPage() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
             </svg>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold mb-4">Thanh toán thành công!</h1>
+          <h1 className="text-3xl md:text-4xl font-bold mb-4">Đặt lịch tư vấn thành công!</h1>
           <p className="text-text-secondary">Cảm ơn bạn đã tin tưởng dịch vụ tư vấn của Marketing In-House.</p>
         </div>
 
         <div className="space-y-4 mb-10 bg-bg-secondary/50 rounded-xl p-6 border border-white/5">
           <div className="flex justify-between items-center py-2 border-b border-white/5">
             <span className="text-text-muted">Gói dịch vụ:</span>
-            <span className="font-bold text-text-primary">{order.services?.name}</span>
+            <span className="font-bold text-text-primary">{order.service_name || order.services?.name}</span>
           </div>
           <div className="flex justify-between items-center py-2 border-b border-white/5">
             <span className="text-text-muted">Số tiền:</span>

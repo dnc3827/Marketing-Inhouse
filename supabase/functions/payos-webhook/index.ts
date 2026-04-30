@@ -52,6 +52,7 @@ async function sendTelegramNotification(
   serviceName: string,
   amount: number,
   customerEmail: string,
+  customerPhone: string,
   orderCode: string
 ): Promise<void> {
   const BOT_TOKEN = Deno.env.get('TELEGRAM_BOT_TOKEN')
@@ -69,7 +70,8 @@ async function sendTelegramNotification(
     '------------------',
     `📦 Gói: ${serviceName}`,
     `💰 Số tiền: ${formattedAmount} VND`,
-    `📧 Khách: ${customerEmail}`,
+    `📧 Email: ${customerEmail}`,
+    `📱 SĐT: ${customerPhone}`,
     `🆔 Mã ĐH: #${orderCode}`,
     '------------------',
     'Check dashboard ngay!',
@@ -160,6 +162,7 @@ serve(async (req: Request) => {
 
     const serviceName = service?.name || 'Không xác định'
     const customerEmail = order.customer_info?.email || ''
+    const customerPhone = order.customer_info?.phone || ''
 
     // 4c. Tạo bản ghi service_purchases
     const { error: purchaseErr } = await supabaseAdmin
@@ -178,7 +181,7 @@ serve(async (req: Request) => {
 
     // ── 5. Telegram Notification ────────────────────────────────────────
     // TDD: Nếu Telegram lỗi → KHÔNG rollback, vẫn trả 200
-    await sendTelegramNotification(serviceName, Number(order.amount), customerEmail, orderCode)
+    await sendTelegramNotification(serviceName, Number(order.amount), customerEmail, customerPhone, orderCode)
 
     return ok()
   } catch (err) {
