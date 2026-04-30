@@ -128,7 +128,14 @@ function Navbar() {
                 </li>
               ))}
               <li className="pt-2">
-                <GlowButton size="sm" className="w-full" onClick={() => setMobileOpen(false)}>
+                <GlowButton 
+                  size="sm" 
+                  className="w-full" 
+                  onClick={() => {
+                    setMobileOpen(false)
+                    document.getElementById('dich-vu')?.scrollIntoView({ behavior: 'smooth' })
+                  }}
+                >
                   Đặt lịch tư vấn
                 </GlowButton>
               </li>

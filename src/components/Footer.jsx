@@ -22,7 +22,7 @@ function Footer() {
   }
 
   return (
-    <footer className="w-full py-12 px-6 border-t border-white/5 bg-bg-secondary mt-24">
+    <footer id="lien-he" className="w-full py-12 px-6 border-t border-white/5 bg-bg-secondary mt-24">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
         <div>
           <h2 className="text-xl font-bold text-text-primary mb-4 flex items-center gap-2">
