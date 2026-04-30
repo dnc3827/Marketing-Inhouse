@@ -37,7 +37,7 @@ function PaymentSuccessPage() {
           .single()
 
         if (fetchErr || !data) throw new Error('Không tìm thấy đơn hàng')
-        
+
         if (data.status !== 'paid') {
           throw new Error('Đơn hàng chưa được thanh toán hoặc không hợp lệ')
         }
@@ -87,7 +87,7 @@ function PaymentSuccessPage() {
           <h1 className="text-2xl font-bold mb-4">Lỗi đơn hàng</h1>
           <p className="text-text-secondary mb-6">{error}</p>
           <p className="text-sm text-text-muted mb-8">Tự động chuyển về trang chủ sau {countdown} giây...</p>
-          <GlowButton as={Link} to="/" variant="outline" className="w-full">
+          <GlowButton onClick={() => navigate('/')} variant="outline" className="w-full">
             Về trang chủ ngay
           </GlowButton>
         </div>
@@ -96,11 +96,8 @@ function PaymentSuccessPage() {
   }
 
   const getZaloLink = () => {
-    const serviceName = order.service_name || order.services?.name || ''
-    if (serviceName.includes('Cafe')) {
-      return 'https://zalo.me/sme-consulting-duy' // Placeholder
-    }
-    return 'https://zalo.me/g/mentor-group' // Placeholder for Tăng Tốc and Đồng Hành
+    // Trả về duy nhất 1 tài khoản Zalo cho tất cả các gói dịch vụ
+    return 'https://zalo.me/84919456400' // Bạn có thể thay đổi link này thành số điện thoại (VD: https://zalo.me/0912345678)
   }
 
   return (
@@ -144,10 +141,7 @@ function PaymentSuccessPage() {
             Vui lòng nhấn nút dưới đây để kết nối Zalo và bắt đầu buổi tư vấn ngay:
           </p>
           <GlowButton
-            as="a"
-            href={getZaloLink()}
-            target="_blank"
-            rel="noopener noreferrer"
+            onClick={() => window.open(getZaloLink(), '_blank', 'noopener,noreferrer')}
             variant="primary"
             className="w-full mb-4 py-5 text-xl"
           >
