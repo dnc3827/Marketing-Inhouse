@@ -36,12 +36,12 @@ function HeroSection() {
         >
           <GlowButton
             as="a"
-            href="#pricing"
+            href="#dich-vu"
             size="lg"
             variant="primary"
             onClick={(e) => {
               e.preventDefault()
-              document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' })
+              document.getElementById('dich-vu')?.scrollIntoView({ behavior: 'smooth' })
             }}
           >
             Đặt lịch tư vấn ngay
