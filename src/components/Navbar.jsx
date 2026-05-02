@@ -5,6 +5,7 @@
  */
 
 import { useState, useEffect } from 'react'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import GlowButton from './GlowButton'
 
@@ -15,8 +16,29 @@ const NAV_LINKS = [
 ]
 
 function Navbar() {
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+
+  const handleNavClick = (e, href) => {
+    const id = href.replace('#', '')
+    const element = document.getElementById(id)
+    
+    if (pathname === '/' && element) {
+      e.preventDefault()
+      element.scrollIntoView({ behavior: 'smooth' })
+    } else {
+      // Nếu không phải trang chủ hoặc không tìm thấy element, chuyển hướng
+      if (href.startsWith('#')) {
+        e.preventDefault()
+        navigate('/' + href)
+        // Sau khi navigate, element có thể chưa mount ngay, nhưng URL sẽ là /#id
+        // và trình duyệt/logic khác có thể tự scroll (hoặc thêm useEffect xử lý sau)
+      }
+    }
+    setMobileOpen(false)
+  }
 
   // Thêm shadow khi scroll qua 40px
   useEffect(() => {
@@ -63,6 +85,7 @@ function Navbar() {
             <li key={href}>
               <a
                 href={href}
+                onClick={(e) => handleNavClick(e, href)}
                 className="text-text-secondary text-sm font-medium hover:text-text-primary transition-colors duration-150 no-underline"
               >
                 {label}
@@ -78,10 +101,7 @@ function Navbar() {
             href="#dich-vu"
             size="sm"
             variant="primary"
-            onClick={(e) => {
-              e.preventDefault()
-              document.getElementById('dich-vu')?.scrollIntoView({ behavior: 'smooth' })
-            }}
+            onClick={(e) => handleNavClick(e, '#dich-vu')}
           >
             Đặt lịch tư vấn
           </GlowButton>
@@ -121,7 +141,7 @@ function Navbar() {
                   <a
                     href={href}
                     className="block text-text-secondary text-sm font-medium hover:text-text-primary transition-colors py-1.5 no-underline"
-                    onClick={() => setMobileOpen(false)}
+                    onClick={(e) => handleNavClick(e, href)}
                   >
                     {label}
                   </a>
@@ -131,10 +151,7 @@ function Navbar() {
                 <GlowButton 
                   size="sm" 
                   className="w-full" 
-                  onClick={() => {
-                    setMobileOpen(false)
-                    document.getElementById('dich-vu')?.scrollIntoView({ behavior: 'smooth' })
-                  }}
+                  onClick={(e) => handleNavClick(e, '#dich-vu')}
                 >
                   Đặt lịch tư vấn
                 </GlowButton>

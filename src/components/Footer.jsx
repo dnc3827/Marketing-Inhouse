@@ -1,9 +1,27 @@
 import { useState } from 'react'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { LoginModal, Toast } from '../components'
 import { useAuth } from '../context/AuthContext'
 import supabase from '../lib/supabase'
 
 function Footer() {
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+
+  const handleNavClick = (e, href) => {
+    const id = href.replace('#', '')
+    const element = document.getElementById(id)
+    
+    if (pathname === '/' && element) {
+      e.preventDefault()
+      element.scrollIntoView({ behavior: 'smooth' })
+    } else {
+      if (href.startsWith('#')) {
+        e.preventDefault()
+        navigate('/' + href)
+      }
+    }
+  }
   const currentYear = new Date().getFullYear()
   const { isAdmin } = useAuth()
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false)
@@ -50,8 +68,8 @@ function Footer() {
         <div>
           <h3 className="text-text-primary font-semibold mb-4">Liên kết</h3>
           <ul className="space-y-2 text-sm text-text-secondary">
-            <li><a href="#dich-vu" className="hover:text-kinetic-green transition-colors">Dịch vụ tư vấn</a></li>
-            <li><a href="#case-study" className="hover:text-kinetic-green transition-colors">Case Study</a></li>
+            <li><a href="#dich-vu" onClick={(e) => handleNavClick(e, '#dich-vu')} className="hover:text-kinetic-green transition-colors">Dịch vụ tư vấn</a></li>
+            <li><a href="#case-study" onClick={(e) => handleNavClick(e, '#case-study')} className="hover:text-kinetic-green transition-colors">Case Study</a></li>
             <li><a href="#" className="hover:text-kinetic-green transition-colors">Chính sách bảo mật</a></li>
           </ul>
         </div>

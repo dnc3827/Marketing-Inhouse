@@ -1,8 +1,27 @@
 import { motion } from 'framer-motion'
+import { useNavigate, useLocation } from 'react-router-dom'
 import SectionWrapper from './SectionWrapper'
 import GlowButton from './GlowButton'
 
 function HeroSection() {
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+
+  const handleNavClick = (e, href) => {
+    const id = href.replace('#', '')
+    const element = document.getElementById(id)
+    
+    if (pathname === '/' && element) {
+      e.preventDefault()
+      element.scrollIntoView({ behavior: 'smooth' })
+    } else {
+      if (href.startsWith('#')) {
+        e.preventDefault()
+        navigate('/' + href)
+      }
+    }
+  }
+
   return (
     <SectionWrapper id="hero" className="min-h-[80vh] flex items-center pt-32 pb-24 relative overflow-hidden">
       {/* Background ambient light */}
@@ -39,10 +58,7 @@ function HeroSection() {
             href="#dich-vu"
             size="lg"
             variant="primary"
-            onClick={(e) => {
-              e.preventDefault()
-              document.getElementById('dich-vu')?.scrollIntoView({ behavior: 'smooth' })
-            }}
+            onClick={(e) => handleNavClick(e, '#dich-vu')}
           >
             Đặt lịch tư vấn ngay
           </GlowButton>
@@ -51,10 +67,7 @@ function HeroSection() {
             href="#case-study"
             size="lg"
             variant="ghost"
-            onClick={(e) => {
-              e.preventDefault()
-              document.getElementById('case-study')?.scrollIntoView({ behavior: 'smooth' })
-            }}
+            onClick={(e) => handleNavClick(e, '#case-study')}
           >
             Xem Case Study
           </GlowButton>
