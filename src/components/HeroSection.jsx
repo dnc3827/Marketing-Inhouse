@@ -62,15 +62,6 @@ function HeroSection() {
           >
             Đặt lịch tư vấn ngay
           </GlowButton>
-          <GlowButton
-            as="a"
-            href="#case-study"
-            size="lg"
-            variant="ghost"
-            onClick={(e) => handleNavClick(e, '#case-study')}
-          >
-            Xem Case Study
-          </GlowButton>
         </motion.div>
       </div>
     </SectionWrapper>

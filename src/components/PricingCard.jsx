@@ -52,7 +52,7 @@ function PricingCard({ service, onSelect, onEdit }) {
           ? 'border-glow'
           : 'border-border-subtle hover:border-text-muted',
         // Hover lift
-        'transition-shadow duration-300',
+        'transition-all duration-300 ease-in-out hover:-translate-y-1',
         is_featured ? '' : 'hover:shadow-card',
       ].join(' ')}
     >

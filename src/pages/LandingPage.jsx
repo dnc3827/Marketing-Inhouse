@@ -1,4 +1,13 @@
-import { Navbar, HeroSection, PricingSection, CaseStudySection, Footer, SEO } from '../components'
+import {
+  Navbar,
+  HeroSection,
+  PricingSection,
+  WorkflowSection,
+  FAQSection,
+  Footer,
+  SEO,
+  FloatingContact
+} from '../components'
 
 function LandingPage() {
   return (
@@ -8,9 +17,11 @@ function LandingPage() {
       <main className="flex-1">
         <HeroSection />
         <PricingSection />
-        <CaseStudySection />
+        <WorkflowSection />
+        <FAQSection />
       </main>
       <Footer />
+      <FloatingContact />
     </div>
   )
 }

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
-import { LoginModal, Toast } from '../components'
+import { LoginModal, Toast, LegalModal } from '../components'
 import { useAuth } from '../context/AuthContext'
 import supabase from '../lib/supabase'
 
@@ -26,6 +26,34 @@ function Footer() {
   const { isAdmin } = useAuth()
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false)
   const [toastConfig, setToastConfig] = useState({ visible: false, message: '' })
+  
+  // Legal Modals State
+  const [legalModal, setLegalModal] = useState({ isOpen: false, title: '', content: null })
+
+  const openLegal = (title, type) => {
+    const content = type === 'privacy' ? (
+      <>
+        <p>Chào mừng bạn đến với <strong>Marketing In-House</strong>. Chúng tôi cam kết bảo vệ thông tin cá nhân của khách hàng một cách tuyệt đối.</p>
+        <h4>1. Thu thập thông tin</h4>
+        <p>Chúng tôi chỉ thu thập các thông tin cần thiết để phục vụ việc tư vấn bao gồm: Tên, Email, Số điện thoại và thông tin cơ bản về doanh nghiệp của bạn.</p>
+        <h4>2. Sử dụng thông tin</h4>
+        <p>Thông tin của bạn được sử dụng để liên hệ tư vấn, gửi báo cáo chiến lược và hỗ trợ kỹ thuật trong suốt quá trình đồng hành.</p>
+        <h4>3. Bảo mật dữ liệu</h4>
+        <p>Dữ liệu được lưu trữ trên hệ thống bảo mật của Supabase với mã hóa đầu cuối. Chúng tôi cam kết không chia sẻ thông tin cho bên thứ ba khi chưa có sự đồng ý của bạn.</p>
+      </>
+    ) : (
+      <>
+        <p>Bằng việc sử dụng dịch vụ của chúng tôi, bạn đồng ý với các điều khoản sau:</p>
+        <h4>1. Phạm vi dịch vụ</h4>
+        <p>Chúng tôi cung cấp giải pháp tư vấn chiến lược marketing, đào tạo nhân sự và chuyển giao quy trình vận hành in-house.</p>
+        <h4>2. Trách nhiệm của khách hàng</h4>
+        <p>Khách hàng cần cung cấp thông tin trung thực về hiện trạng doanh nghiệp để chúng tôi có thể đưa ra giải pháp tối ưu nhất.</p>
+        <h4>3. Thanh toán & Hoàn tiền</h4>
+        <p>Phí dịch vụ được thanh toán theo gói đã chọn. Trong trường hợp không thể triển khai do lỗi từ phía chúng tôi, khách hàng sẽ được hoàn tiền theo thỏa thuận trong hợp đồng.</p>
+      </>
+    )
+    setLegalModal({ isOpen: true, title, content })
+  }
 
   const showToast = (message) => {
     setToastConfig({ visible: true, message })
@@ -69,8 +97,22 @@ function Footer() {
           <h3 className="text-text-primary font-semibold mb-4">Liên kết</h3>
           <ul className="space-y-2 text-sm text-text-secondary">
             <li><a href="#dich-vu" onClick={(e) => handleNavClick(e, '#dich-vu')} className="hover:text-kinetic-green transition-colors">Dịch vụ tư vấn</a></li>
-            <li><a href="#case-study" onClick={(e) => handleNavClick(e, '#case-study')} className="hover:text-kinetic-green transition-colors">Case Study</a></li>
-            <li><a href="#" className="hover:text-kinetic-green transition-colors">Chính sách bảo mật</a></li>
+            <li>
+              <button 
+                onClick={() => openLegal('Chính sách bảo mật', 'privacy')}
+                className="hover:text-kinetic-green transition-colors"
+              >
+                Chính sách bảo mật
+              </button>
+            </li>
+            <li>
+              <button 
+                onClick={() => openLegal('Điều khoản dịch vụ', 'terms')}
+                className="hover:text-kinetic-green transition-colors"
+              >
+                Điều khoản dịch vụ
+              </button>
+            </li>
           </ul>
         </div>
       </div>
@@ -108,6 +150,13 @@ function Footer() {
         message={toastConfig.message} 
         isVisible={toastConfig.visible} 
         onClose={() => setToastConfig({ ...toastConfig, visible: false })} 
+      />
+
+      <LegalModal 
+        isOpen={legalModal.isOpen}
+        title={legalModal.title}
+        content={legalModal.content}
+        onClose={() => setLegalModal({ ...legalModal, isOpen: false })}
       />
     </footer>
   )

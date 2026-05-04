@@ -9,14 +9,14 @@ import { motion } from 'framer-motion'
 const variantClasses = {
   primary: [
     'bg-kinetic-green text-bg-primary font-semibold',
-    'hover:brightness-110',
+    'hover:brightness-110 hover:-translate-y-0.5 hover:shadow-[0_0_15px_rgba(134,194,50,0.5)]',
     'shadow-glow-subtle hover:shadow-glow-green',
     'disabled:bg-text-muted disabled:shadow-none disabled:cursor-not-allowed',
   ].join(' '),
 
   outline: [
     'bg-transparent border border-kinetic-green text-kinetic-green font-semibold',
-    'hover:bg-kinetic-green hover:text-bg-primary',
+    'hover:bg-kinetic-green hover:text-bg-primary hover:-translate-y-0.5 hover:shadow-[0_0_15px_rgba(134,194,50,0.5)]',
     'disabled:border-text-muted disabled:text-text-muted disabled:cursor-not-allowed',
   ].join(' '),
 

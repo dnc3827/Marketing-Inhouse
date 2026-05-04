@@ -11,7 +11,6 @@ import GlowButton from './GlowButton'
 
 const NAV_LINKS = [
   { label: 'Dịch vụ', href: '#dich-vu' },
-  { label: 'Case Study', href: '#case-study' },
   { label: 'Liên hệ', href: '#lien-he' },
 ]
 
